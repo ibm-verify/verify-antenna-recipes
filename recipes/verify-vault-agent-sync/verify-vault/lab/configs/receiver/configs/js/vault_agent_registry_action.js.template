@@ -299,7 +299,7 @@ if (!evt) {
         var reg = vaultGet("agent-registry/registration/entity-id/" + encodeURIComponent(entityId));
         if (reg && reg.data && reg.data.id) return reg.data;
       } catch (e) {
-        if (e.status !== 404) throw e;
+        if (e.status !== 404 && e.status !== 400) throw e;
       }
       return null;
     }

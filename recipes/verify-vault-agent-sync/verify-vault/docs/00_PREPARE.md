@@ -159,7 +159,14 @@ export ADMIN_ACCESS_TOKEN="$(jq -er '.access_token | select(type=="string" and l
 
 Verify separately that the API client has permission to read `/v1.0/Agents` in your tenant. A successful token request confirms authentication, not agent API authorization. Keep local token-response files accessible only to the intended user.
 
-## 6. Activate the OAuth resource server and create or reuse the `verify` profile
+## 6. Configure the OAuth resource server and create or reuse the verify profile
+
+The OAuth resource server activation requirement depends on the Vault Enterprise server version identified in Step 3.
+
+- For Vault Enterprise 2.1.0 and later, skip the activation command and proceed to the OAuth profile configuration.
+- For Vault Enterprise 2.0.3 and 2.0.4 (beta), run the following command if activation is required.
+
+For more information, see the [Vault release notes](https://developer.hashicorp.com/vault/docs/updates/release-notes#vault-2-1-0-minor-release).
 
 Activate the Vault OAuth resource server to enable configuration of the IBM Verify OAuth profile:
 
