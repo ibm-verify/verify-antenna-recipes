@@ -20,8 +20,8 @@ telemetry:
   otel_exporter_otlp_client_key: "" # Client’s private key (in PEM format) used for mutual TLS (mTLS) communication. Must be used in conjunction with the variable OTEL_EXPORTER_OTLP_TRACES_CLIENT_CERTIFICATE or OTEL_EXPORTER_OTLP_CLIENT_CERTIFICATE.
   otel_exporter_otlp_compression: "gzip" # This variable enables payload compression for OTLP exports. The only widely supported value is gzip
   otel_exporter_otlp_timeout: 10000 # This variable controls how long the exporter waits for each batch export to complete before timing out. The default, is 10,000 milliseconds (10 seconds)
-  otel_metric_export_interval: 2000 # This variable controls how frequently the SDK's periodic metric reader collects and exports metrics. The default is 60000 (60 seconds)
-  otel_bsp_schedule_delay: 2000  # This variable controls how long the processor waits between consecutive exports. The default is 5000 (5 seconds). Lowering this value means your trace data appears in your backend more quickly, but at the cost of more frequent network calls.
+  otel_metric_export_interval: 60000 # This variable controls how frequently the SDK's periodic metric reader collects and exports metrics. The default is 60000 (60 seconds)
+  otel_bsp_schedule_delay: 5000  # This variable controls how long the processor waits between consecutive exports. The default is 5000 (5 seconds). Lowering this value means your trace data appears in your backend more quickly, but at the cost of more frequent network calls.
   otel_bsp_max_export_batch_size: 512  # This variable caps the number of spans sent in a single export request. If your service generates spans rapidly, the processor will trigger an export as soon as this limit is reached, even if the schedule delay hasn't elapsed yet.
   otel_bsp_max_queue_size: 2048  # This variable defines the total number of spans that can be buffered in memory. The default is 2048. This is a safety measure, if the exporter falls behind (because the backend is slow, the network is congested, or the export is timing out), spans accumulate in this queue. Once the queue is full, new spans are silently dropped.
 
