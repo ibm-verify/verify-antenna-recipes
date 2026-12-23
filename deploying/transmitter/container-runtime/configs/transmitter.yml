@@ -1,5 +1,5 @@
 ---
-version: 26.09
+version: 26.12
 
 logging:
   level: info
