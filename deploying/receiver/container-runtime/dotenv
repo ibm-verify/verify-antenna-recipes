@@ -1,2 +1,2 @@
-HOSTNAME=receiver.dune.com
-PORT=9043
+APP_HOSTNAME=receiver.dune.com
+RECEIVER_PORT=9043

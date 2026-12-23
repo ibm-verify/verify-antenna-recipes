@@ -1,2 +1,2 @@
-HOSTNAME=transmitter.dune.com
+APP_HOSTNAME=transmitter.dune.com
 TRANSMITTER_PORT=9044

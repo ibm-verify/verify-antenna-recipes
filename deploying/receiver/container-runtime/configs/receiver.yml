@@ -11,7 +11,7 @@ receiver:
     ssl: # SSL cert / key for HTTPS
       key: "ks:server/key"
       certificate: "ks:server/cert"
-  base_url: "https://receiver.dune.com:9043"
+  base_url: "https://$APP_HOSTNAME:9043"
 
   preserve_headers: 
     - "X-Correlation-Id"
