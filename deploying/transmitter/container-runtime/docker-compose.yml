@@ -1,6 +1,6 @@
 services:
   antenna-transmitter:
-    image: "icr.io/ibm-verify/ibm-verify-antenna-transmitter:26.09.0"
+    image: "icr.io/ibm-verify/ibm-verify-antenna-transmitter:26.12.0"
     hostname: ${APP_HOSTNAME}
     container_name: ${APP_HOSTNAME}
     networks:
