@@ -241,9 +241,7 @@ function transformUnregisteredAgentEvent(rawEvent) {
     }
 
     let externalId = rawEvent.issue_keys.agent_external_id || (agent.externalIds && agent.externalIds[0]);
-    let subjectOpts = { "uri": `/Agents/${sourceAgentId}` };
-    if (externalId) subjectOpts.externalId = externalId;
-    let subject = new Subject("scim", subjectOpts);
+    let subject = new Subject("opaque", { "id":    sourceAgentId });
 
     let data = {
         "schemas": [SCIM_AGENT_SCHEMA],
