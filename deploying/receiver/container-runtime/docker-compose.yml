@@ -1,6 +1,6 @@
 services:
   antenna-receiver:
-    image: "icr.io/ibm-verify/ibm-verify-antenna-receiver:26.09.0"
+    image: "icr.io/ibm-verify/ibm-verify-antenna-receiver:26.12.0"
     hostname: ${APP_HOSTNAME}
     container_name: ${APP_HOSTNAME}
     networks:

@@ -105,7 +105,7 @@ In `deploying/transmitter/container-runtime/docker-compose.yml`, mount `./logs` 
 ```yaml
 services:
   antenna-transmitter:
-    image: icr.io/ibm-verify/ibm-verify-antenna-transmitter:26.09.0
+    image: icr.io/ibm-verify/ibm-verify-antenna-transmitter:26.12.0
     container_name: antenna-transmitter
     restart: always
     ports:
