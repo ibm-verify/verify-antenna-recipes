@@ -1,8 +1,8 @@
 services:
   antenna-transmitter:
     image: "icr.io/ibm-verify/ibm-verify-antenna-transmitter:26.12.0"
-    hostname: ${HOSTNAME}
-    container_name: ${HOSTNAME}
+    hostname: ${APP_HOSTNAME}
+    container_name: ${APP_HOSTNAME}
     networks:
       - antenna-network
     ports:
@@ -10,6 +10,9 @@ services:
     volumes:
       - ./configs:/var/antenna/config
       - ./db:/db
+      - ./logs:/logs
+    entrypoint: >
+      sh -c "exec /app/antenna 2>&1 | tee /logs/transmitter.log"
     env_file: "./.env"
 
 networks:

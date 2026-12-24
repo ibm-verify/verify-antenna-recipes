@@ -1,0 +1,101 @@
+# IBM Confidential
+# PID 5725-X36
+# Copyright IBM Corp. 2025
+#
+# To start the containers:
+#
+#   docker compose up          (or: podman compose up)
+
+networks:
+  antenna-network:
+    name: antenna-network
+    external: true
+
+services:
+
+  # ── Generate a self-signed TLS certificate once into a shared volume ─────────
+  # The container runs as UID 1001, so the files are made readable by it.
+  cert-init:
+    image: registry.access.redhat.com/ubi9/ubi:9.9
+    volumes:
+      - certs:/certs:z
+    command:
+      - sh
+      - -c
+      - |
+        openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj '/CN=ais-local' -addext 'subjectAltName=DNS:ais-local,DNS:localhost,IP:127.0.0.1' -keyout /certs/server.key -out /certs/server.crt &&
+        chown 1001:0 /certs/server.key /certs/server.crt &&
+        chmod 440 /certs/server.key /certs/server.crt
+
+  # ── PostgreSQL ───────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ais
+      POSTGRES_PASSWORD: ais
+      POSTGRES_DB: ais
+    command: >
+      postgres
+      -c max_locks_per_transaction=256
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data:z
+      - ./postgres/ddl/init_iai_1.0.0.sql:/docker-entrypoint-initdb.d/init_iai_1.0.0.sql:ro,z
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ais -d ais && psql -U ais -d ais -tAc \"SELECT 1 FROM information_schema.schemata WHERE schema_name='nhi'\" | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - antenna-network
+
+  # ── Agent Identity Server ────────────────────────────────────────────────────
+  # No config volume: the image carries the source config
+  # (containers/ais/files/etc/ais/config.yaml); AIS resolves its "$NAME" values from the
+  # variables below.
+  ais:
+    image: icr.io/ibm-verify/ibm-agent-identity:1.0.0
+    platform: linux/amd64
+    ports:
+      - "8436:8436"
+      - "8437:8437"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - certs:/var/ais/certs:ro,z
+      - ./config/config.yaml:/etc/ais/config.yaml:z
+    environment:
+      COMPONENT: all   # control | runtime | all
+      IAM_MSVC_NAME: ais
+      BUILD_NUMBER: 1
+      IAI_ACTIVATION_CODE: ${IAI_ACTIVATION_CODE:?set it in containers/ais/.env}
+      RUNTIME_CACHE_TTL: ${RUNTIME_CACHE_TTL:-120}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      AIS_BASE_URL: ${AIS_BASE_URL:-}
+      AIS_DB_NAME: ${AIS_DB_NAME:-}
+      AIS_DB_HOST: ${AIS_DB_HOST:-}
+      AIS_DB_PORT: ${AIS_DB_PORT:-}
+      AIS_DB_USER: ${AIS_DB_USER:-}
+      AIS_DB_PASSWORD: ${AIS_DB_PASSWORD:-}
+      MAX_POOL_SIZE: ${MAX_POOL_SIZE:-}
+      MAX_IDLE_SIZE: ${MAX_IDLE_SIZE:-}
+      MAX_IDLE_TIME: ${MAX_IDLE_TIME:-}
+      CONNECT_TIMEOUT: ${CONNECT_TIMEOUT:-}
+      API_SECURITY_ENABLED: ${API_SECURITY_ENABLED:-true}
+      AIS_IDP_DISCOVERY_URI: ${AIS_IDP_DISCOVERY_URI:-}
+      AIS_IDP_CLIENT_ID: ${AIS_IDP_CLIENT_ID:-}
+      AIS_IDP_CLIENT_SECRET: ${AIS_IDP_CLIENT_SECRET:-}
+    depends_on:
+      cert-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    networks:
+      antenna-network:
+        aliases:
+          - ais-local
+
+volumes:
+  certs:
+  pg_data:

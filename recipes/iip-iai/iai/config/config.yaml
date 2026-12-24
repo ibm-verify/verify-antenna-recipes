@@ -1,0 +1,69 @@
+version: "1.0"
+
+# IBM-issued activation code (required — the server will not start without a
+# valid one). Supports a literal value, "$ENV_VAR", "@/path/to/file" or "B64:...".
+activation_code: "$IAI_ACTIVATION_CODE"
+
+logging:
+  level: "$LOG_LEVEL"
+
+advanced:
+  tuning:
+    # How long resources like provider and client are cached, in seconds.
+    # A negative value means no cache (testing only).
+    # 0 means entries are only evicted based on LFU.
+    # If not specified, the default is 120 seconds.
+    cache_ttl_secs: 120
+
+# Exactly one `type` is allowed:
+#   oauth - tokens are validated against the provider configured under `oauth`
+#           (discovery, then JWKS or introspection).
+#   jwt   - local JWT validation.
+#
+#   1. Update discovery_uri (your provider's discovery URL, for example
+#      https://<tenant>.verify.ibm.com/oauth2/.well-known/openid-configuration)
+#   2. Update client_id and client_secret
+# Secrets must be a reference ($ENV, @file secrets, or B64:). A literal value
+# stops the server at startup.
+api_security:
+  enabled: "$API_SECURITY_ENABLED"
+  
+  type: oauth
+  oauth:
+    discovery_uri: "$AIS_IDP_DISCOVERY_URI"
+    client_id: "$AIS_IDP_CLIENT_ID"
+    client_secret: "$AIS_IDP_CLIENT_SECRET"
+
+# Canonical public base URL used for OAuth issuer derivation and resource
+# Location headers (e.g., https://example.com or https://localhost:8324).
+# This can also contain a path following the hostname (e.g., https://example.com).
+base_url: !envvar AIS_BASE_URL
+
+server:
+  ssl:
+    key: "@/var/ais/certs/server.key"
+    certificate: "@/var/ais/certs/server.crt"
+    require_mtls: false
+
+database:
+  name: ais
+  type: postgres
+  database_name: $AIS_DB_NAME
+  hosts:
+    - hostname: $AIS_DB_HOST
+      hostport: "$AIS_DB_PORT"
+  credential:
+    username: $AIS_DB_USER
+    password: $AIS_DB_PASSWORD
+  conn_settings:
+    max_pool_size: $MAX_POOL_SIZE
+    max_idle_size: $MAX_IDLE_SIZE
+    max_idle_time: $MAX_IDLE_TIME
+    connect_timeout: $CONNECT_TIMEOUT
+
+# Telemetry (optional). Sends metrics to OpenTelemetry (OTLP) or Prometheus.
+# Telemetry is off by default: if you leave this block out, or `enabled` is not
+# true, nothing is sent and no metrics port is opened.
+telemetry:
+  enabled: false
+  providers: noop            # otlp, prometheus, noop (comma-separated)

@@ -137,8 +137,8 @@ The receiver needs access to the datastore certificates and credentials created 
     ```
 
 2. Modify the properties in `.env` file as needed:
-   - `HOSTNAME`: The hostname for the receiver
-   - `PORT`: The port to expose the receiver on (default: 9043)
+   - `APP_HOSTNAME`: The hostname for the receiver
+   - `RECEIVER_PORT`: The port to expose the receiver on (default: 9043)
 
 ## Running the Receiver
 

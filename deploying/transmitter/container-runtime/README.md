@@ -156,7 +156,7 @@ The transmitter needs access to the datastore certificates and credentials creat
     ```
 
 2. Modify the properties in `.env` file as needed:
-   - `HOSTNAME`: The hostname for the transmitter (must match the value in `transmitter.yml`)
+   - `APP_HOSTNAME`: The hostname for the transmitter (must match the value in `transmitter.yml`)
    - `TRANSMITTER_PORT`: The port to expose the transmitter on (default: 9044)
 
 3. Create an empty directory for the database:
