@@ -105,6 +105,7 @@ openssl crl2pkcs7 -nocrl -certfile configs/keys/ca-bundle.pem | openssl pkcs7 -p
     - TENANT: Your IBM Verify tenant hostname.
     - CLIENT_ID: The API client ID created in the previous step.
     - CLIENT_SECRET: The API client secret created in the previous step.
+    - DEFAULT_OWNER: For the `update_agent_owner.js` javascript, update this value to the default user that will own the agent.
 
 4. Open `/deploying/antenna-receiver/configs/receiver.yml` and add or modify the configuration for the risk level change event type under receiver.runtime.action_rules:
 
@@ -191,7 +192,7 @@ From the simulator UI, select the "Anomalous Asset Access" scenario. Input the I
 - SSF event type: `urn:ibm:agent:invalid_owner`
 - Action: Update the agent with new default owner (`update_agent_owner.js`).
 
-From the simulator UI, select the "Agent with Invalid Owner" scenario. Input the ID of that agent created earlier or use the `create_agent.sh` script to create one first. Input the ID of a user that would own this agent. After executing the scenario, use the `get_agents.sh` script to check the list of owners of the agent.
+From the simulator UI, select the "Agent with Invalid Owner" scenario. Input the ID of that agent created earlier or use the `create_agent.sh` script to create one first. After executing the scenario, use the `get_agents.sh` script to check the list of owners of the agent.
 
 ### Scenario 4: Geo-Anomaly Detected
 
