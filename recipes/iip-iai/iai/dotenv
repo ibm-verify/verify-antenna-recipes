@@ -1,0 +1,49 @@
+# Copy this file to `.env` and fill in the value:
+#
+#   cp dotenv .env
+#
+# docker compose reads `.env` from the directory containing docker-compose.yml
+# and passes IAI_ACTIVATION_CODE into the ais container, where files/etc/ais/config.yaml
+# resolves it via `activation_code: "$IAI_ACTIVATION_CODE"`.
+
+# IBM-issued activation code (required — the server will not start without a valid one).
+IAI_ACTIVATION_CODE=<your-activation-code>
+
+# Base URL for the external access
+AIS_BASE_URL="https://ais-local:8436"
+
+# Log level: error, warn, info, debug or trace.
+LOG_LEVEL=info
+
+# Runtime cache TTL (integer)
+# Determine how long resources like provider, client will be cached
+# Setting to negative value means no cache (for testing/development purpose)
+# Setting it to 0 means the cache is only evicted based on LFU
+# If this is not specified, the default TTL is 2 minutes
+RUNTIME_CACHE_TTL=
+
+# Postgres database
+AIS_DB_NAME=ais
+AIS_DB_HOST=postgres
+AIS_DB_PORT=5432
+AIS_DB_USER=ais
+AIS_DB_PASSWORD=ais
+MAX_POOL_SIZE=10
+MAX_IDLE_SIZE=2
+MAX_IDLE_TIME=10
+CONNECT_TIMEOUT=5
+
+# API security
+# API security (api_security.enabled): true or false.
+# false runs every AIS API without authentication.
+API_SECURITY_ENABLED=true
+
+# API security identity provider (needed only when API_SECURITY_ENABLED=true).
+# The provider's discovery URL, for example
+# https://<tenant>.verify.ibm.com/oauth2/.well-known/openid-configuration
+AIS_IDP_DISCOVERY_URI=
+
+# API security client (needed only when API_SECURITY_ENABLED=true). The client
+# AIS uses to call the identity provider's introspection endpoint.
+AIS_IDP_CLIENT_ID=
+AIS_IDP_CLIENT_SECRET=
