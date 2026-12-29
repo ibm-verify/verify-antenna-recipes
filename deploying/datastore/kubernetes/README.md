@@ -107,7 +107,7 @@ $ openssl req -newkey rsa:4096 -sha256 \
 ```bash
 $ openssl x509 -req -days 365 -in configs/keys/postgres.csr \
     -out configs/keys/postgres.pem -CA configs/keys/ca.pem \
-    -CAkey configs/keys/ca.key \
+    -CAkey configs/keys/ca.key -CAcreateserial \
     -extensions v3_req -extfile configs/san-postgres.cnf
 ```
 
@@ -124,7 +124,7 @@ $ openssl req -newkey rsa:4096 -sha256 \
 ```bash
 $ openssl x509 -req -days 365 -in configs/keys/kafka.csr \
     -out configs/keys/kafka.pem -CA configs/keys/ca.pem \
-    -CAkey configs/keys/ca.key \
+    -CAkey configs/keys/ca.key -CAcreateserial \
     -extensions v3_req -extfile configs/san-kafka.cnf
 ```
 
